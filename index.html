@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>心理学四书 · 备考工作台</title>
+  <meta name="description" content="四书 52 周备考工作台：计划、知识框架、题库与错题本，数据保存在本机。" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">心</span>
+        <div class="brand-text">
+          <h1>心理学四书</h1>
+          <p class="brand-sub">备考工作台 · 2026.11.30 起</p>
+        </div>
+      </div>
+
+      <nav class="books" id="bookTabs" aria-label="书目切换"></nav>
+
+      <nav class="side-nav" aria-label="页面导航">
+        <a href="#plan">52 周计划</a>
+        <a href="#engine">动态调整</a>
+        <a href="#knowledge">知识框架</a>
+        <a href="#bank">题库</a>
+        <a href="#wrong">错题本</a>
+      </nav>
+
+      <dl class="stats" aria-label="学习概览">
+        <div class="stat"><dt>周计划</dt><dd id="statDone">0/52</dd></div>
+        <div class="stat"><dt>错题</dt><dd id="statWrong">0</dd></div>
+        <div class="stat"><dt>当前周</dt><dd id="statWeek">W1</dd></div>
+      </dl>
+
+      <p class="side-foot">数据保存在本机浏览器</p>
+    </aside>
+
+    <div class="content">
+      <main id="main">
+        <section class="panel filter-panel" aria-label="筛选项">
+          <div class="filter-row">
+            <span class="filter-label">优先级</span>
+            <div class="chips" id="levelChips">
+              <button type="button" class="chip" data-level="T0" aria-pressed="false">T0 必考核心</button>
+              <button type="button" class="chip" data-level="T1" aria-pressed="false">T1 高频</button>
+              <button type="button" class="chip" data-level="T2" aria-pressed="false">T2 了解</button>
+            </div>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">标记</span>
+            <div class="chips" id="tagChips">
+              <button type="button" class="chip" data-tag="背" aria-pressed="false">背</button>
+              <button type="button" class="chip" data-tag="理" aria-pressed="false">理</button>
+              <button type="button" class="chip" data-tag="算" aria-pressed="false">算</button>
+              <button type="button" class="chip" data-tag="案" aria-pressed="false">案</button>
+            </div>
+            <button type="button" class="link-btn" id="resetFilters">清除筛选</button>
+          </div>
+        </section>
+
+        <section class="panel" id="plan">
+          <div class="panel-head">
+            <h2>52 周计划</h2>
+            <p class="panel-sub" id="planSub">四个阶段、52 周，点击勾选记录完成。</p>
+          </div>
+          <div id="planList" class="plan"></div>
+          <div class="routine">
+            <h3>每周固定动作</h3>
+            <ul id="routineList"></ul>
+          </div>
+        </section>
+
+        <section class="panel" id="engine">
+          <div class="panel-head">
+            <h2>动态调整</h2>
+            <p class="panel-sub">按本周打卡、统计正确率与错因自动生成建议。</p>
+          </div>
+          <div class="engine-grid">
+            <article class="engine-card">
+              <h3>本周打卡 · W<span id="engWeek"></span></h3>
+              <div class="routine-check" id="routineCheck"></div>
+              <div class="meter"><span id="weekBar"></span></div>
+              <p class="engine-note" id="weekNote"></p>
+            </article>
+            <article class="engine-card">
+              <h3>统计正确率</h3>
+              <p class="engine-big" id="accValue">—</p>
+              <p class="engine-note" id="accNote"></p>
+            </article>
+            <article class="engine-card">
+              <h3>间隔复现</h3>
+              <div id="dueList"></div>
+            </article>
+            <article class="engine-card">
+              <h3>错题重做包</h3>
+              <div id="packBox"></div>
+              <div class="card-actions"><button type="button" class="btn" id="exportPack">导出重做包</button></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel" id="knowledge">
+          <div class="panel-head">
+            <h2>知识框架</h2>
+            <span class="count" id="kbCount"></span>
+          </div>
+          <p class="panel-sub">四本书均已按章整理：框架、先修、公式/模型卡、自测与练习题。</p>
+          <div class="grid" id="knowledgeList"></div>
+          <p class="empty" id="kbEmpty" hidden>当前筛选下没有节点。</p>
+        </section>
+
+        <section class="panel" id="bank">
+          <div class="panel-head">
+            <h2>题库</h2>
+            <div class="head-actions">
+              <button type="button" class="btn ghost" id="openSettings">AI 设置</button>
+              <button type="button" class="btn primary" id="openGen">一键生成新题</button>
+              <span class="count" id="qCount"></span>
+            </div>
+          </div>
+          <div class="grid" id="questionList"></div>
+          <p class="empty" id="qEmpty" hidden>当前筛选下没有题目。</p>
+        </section>
+
+        <section class="panel" id="wrong">
+          <div class="panel-head">
+            <h2>错题本</h2>
+            <span class="count" id="wrongCount"></span>
+          </div>
+          <p class="panel-sub">错题自动按四类错因归类：条件遗漏、公式错误、概念混淆、解释过度。</p>
+          <div id="wrongList"></div>
+          <div class="actions">
+            <button type="button" class="btn primary" id="exportJson">导出 JSON</button>
+            <button type="button" class="btn" id="exportMd">导出 Markdown</button>
+            <button type="button" class="btn ghost" id="clearWrong">清空错题</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>数据只保存在本机浏览器（localStorage），不会上传。</p>
+        <p>题库与知识框架来自四本参考书，请以纸质书为准。</p>
+      </footer>
+    </div>
+  </div>
+
+  <dialog id="genDialog" class="dlg">
+    <form method="dialog">
+      <h2>一键生成新题</h2>
+      <p class="dlg-note">离线模式从本地题库抽题改写；AI 模式只传入所选章节的知识点摘要。</p>
+      <div class="dlg-row"><label for="genBook">书本</label><select id="genBook"></select></div>
+      <div class="dlg-row"><label for="genChapter">章节</label><select id="genChapter"></select></div>
+      <div class="dlg-row">
+        <label>优先级</label>
+        <div class="chips" id="genLevels">
+          <label class="chip"><input type="checkbox" value="T0" checked> T0</label>
+          <label class="chip"><input type="checkbox" value="T1"> T1</label>
+          <label class="chip"><input type="checkbox" value="T2"> T2</label>
+        </div>
+      </div>
+      <div class="dlg-row"><label for="genType">题型</label>
+        <select id="genType">
+          <option value="all">全部</option>
+          <option value="选择">选择</option>
+          <option value="简答">简答</option>
+          <option value="自测">自测</option>
+        </select>
+      </div>
+      <div class="dlg-row"><label for="genCount">题量</label><input id="genCount" type="number" min="1" max="10" value="5"></div>
+      <div class="dlg-row">
+        <label>模式</label>
+        <div class="chips" id="genMode">
+          <label class="chip"><input type="radio" name="genMode" value="offline" checked> 离线</label>
+          <label class="chip" id="aiModeChip"><input type="radio" name="genMode" value="ai"> AI 出题</label>
+        </div>
+      </div>
+      <p class="dlg-note" id="genNote"></p>
+      <div class="dlg-actions">
+        <button value="cancel" class="btn ghost">取消</button>
+        <button type="button" class="btn primary" id="genRun">生成</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog" class="dlg">
+    <form method="dialog">
+      <h2>AI 出题设置</h2>
+      <p class="dlg-note">仅保存在本机浏览器，不写入报告、不上传。留空则只能使用离线模式。</p>
+      <div class="dlg-row"><label for="setKey">API Key</label><input id="setKey" type="password" autocomplete="off"></div>
+      <div class="dlg-row"><label for="setEndpoint">接口地址</label><input id="setEndpoint" placeholder="https://api.deepseek.com/chat/completions"></div>
+      <div class="dlg-row"><label for="setModel">模型</label><input id="setModel" placeholder="deepseek-chat"></div>
+      <div class="dlg-actions">
+        <button value="cancel" class="btn ghost">关闭</button>
+        <button type="button" class="btn primary" id="setSave">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/books.js"></script>
+  <script src="data/plan.js"></script>
+  <script src="data/knowledge.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
